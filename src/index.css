@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply text-4xl md:text-5xl font-bold text-center mb-12;
+  }
+
+  .section-heading span {
+    @apply text-primary;
+  }
+
+  .btn-primary {
+    @apply inline-block px-8 py-3 bg-primary rounded-full text-white font-semibold text-base tracking-wide transition-all duration-500 hover:shadow-[0_0_15px_#b74b4b] cursor-pointer;
+  }
+
+  .card {
+    @apply bg-card rounded-2xl p-8 text-center transition-all duration-500 hover:scale-105 hover:shadow-[0_0_15px_#b74b4b];
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #b74b4b;
+  border-radius: 3px;
+}
+
+/* Typing cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor {
+  animation: blink 1s infinite;
+}
+
+/* ── Hero animations ─────────────────────────────────────── */
+
+/* Staggered fade-up for left column elements */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-fade-up {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Image column slides in from right */
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.hero-fade-right {
+  opacity: 0;
+  animation: fadeInRight 0.7s ease-out 0.3s forwards;
+}
+
+/* Rotating conic-gradient border */
+@keyframes rotateBorder {
+  from { --angle: 0deg; }
+  to   { --angle: 360deg; }
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.rotating-border {
+  background: conic-gradient(
+    from var(--angle),
+    #00d4ff,
+    #7c3aed,
+    #06b6d4,
+    #00d4ff
+  );
+  animation: rotateBorder 3s linear infinite;
+}
+
+/* Badge slide-up fade-in */
+@keyframes badgeEntrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.badge-entrance {
+  opacity: 0;
+  animation: badgeEntrance 0.6s ease-out 0.9s forwards;
+}
+
+/* Noise grain overlay */
+.hero-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Skill badge hover glow */
+.skill-badge:hover {
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.45);
+  border-color: rgba(0, 212, 255, 0.6);
+  color: #00d4ff;
+}
+
+/* Social icon glow ring */
+.social-icon-btn:hover {
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.25), 0 0 12px rgba(0, 212, 255, 0.35);
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+/* Timeline line */
+.timeline-line::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  background: #b74b4b;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .timeline-line::after {
+    left: 20px;
+  }
+}
