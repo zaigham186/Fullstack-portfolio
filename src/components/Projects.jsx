@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { FaExternalLinkAlt } from 'react-icons/fa'
 
 // ── Images you provided ──────────────────────────────────────────────────────
-import imghasil from '../assets/hasil.jpg'
-import imgPyramids  from '../assets/pyramids.jpg'
-import imgCodeclub  from '../assets/codeclub.jpg'
-import imgResume from '../assets/resume.jpg'
+import imghasil    from '../assets/hasil.jpg'
+import imgPyramids from '../assets/pyramids.jpg'
+import imgCodeclub from '../assets/codeclub.jpg'
+import imgResume   from '../assets/Resume.jpg'
 import imgStandard from '../assets/standard.jpg'
-import imgflow from '../assets/eduflow.jpg'
+import imgflow     from '../assets/eduflow.jpg'
 // ─────────────────────────────────────────────────────────────────────────────
 
 const allProjects = [
